@@ -1,5 +1,5 @@
 galaxy_info:
-  role_name: nginx_website
+  role_name: ansible-role-nginx_website
   author: Ibrahim Akkam
   description: Install and configure Nginx with a simple website
   license: MIT
