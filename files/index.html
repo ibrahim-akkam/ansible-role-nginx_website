@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Welcome DevOps Engineer</title>
+
+  <style>
+    :root{
+      --bg1: #0b1020;
+      --bg2: #0f172a;
+      --card: rgba(255,255,255,0.06);
+      --card-border: rgba(255,255,255,0.12);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warn: #fbbf24;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #172554 0%, transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, #3b0764 0%, transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 32px;
+    }
+
+    .container{
+      width: min(1100px, 100%);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px){
+      .container{ grid-template-columns: 1fr; }
+    }
+
+    .hero{
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.45);
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:-40% -20% auto auto;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle at center, rgba(34,211,238,0.25), transparent 60%);
+      filter: blur(20px);
+      transform: translate(25%, -25%);
+      pointer-events:none;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background: rgba(34,211,238,0.12);
+      border:1px solid rgba(34,211,238,0.35);
+      color:#bff7ff;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:12px;
+      letter-spacing:0.4px;
+      text-transform:uppercase;
+    }
+
+    h1{
+      margin:14px 0 8px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.15;
+      letter-spacing:0.2px;
+    }
+
+    .subtitle{
+      color: var(--muted);
+      font-size: clamp(14px, 1.6vw, 17px);
+      line-height:1.7;
+      margin-bottom: 18px;
+    }
+
+    .cta-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid var(--card-border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      text-decoration:none;
+      font-weight:600;
+      transition: all .2s ease;
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+    }
+    .btn.primary{
+      background: linear-gradient(90deg, rgba(34,211,238,0.18), rgba(167,139,250,0.18));
+      border-color: rgba(167,139,250,0.5);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2,1fr);
+      gap:12px;
+      margin-top: 18px;
+    }
+    @media (max-width: 520px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--card-border);
+      border-radius:14px;
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      min-height:110px;
+    }
+
+    .card h3{
+      margin:0;
+      font-size:15px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .card p{
+      margin:0;
+      font-size:13.5px;
+      line-height:1.6;
+      color: var(--muted);
+    }
+
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .terminal{
+      background: #0a0f1d;
+      border:1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+      line-height:1.6;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .terminal .dots{
+      display:flex; gap:6px; margin-bottom:10px;
+    }
+    .dot{ width:10px;height:10px;border-radius:50%; }
+    .dot.red{ background:#ff5f56; }
+    .dot.yellow{ background:#ffbd2e; }
+    .dot.green{ background:#27c93f; }
+
+    .prompt{ color:#67e8f9; }
+    .cmd{ color:#e2e8f0; }
+    .ok{ color: var(--success); }
+    .warn{ color: var(--warn); }
+
+    .footer{
+      margin-top: 18px;
+      color: var(--muted);
+      font-size:12px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .pill{
+      border:1px dashed var(--card-border);
+      padding:4px 8px;
+      border-radius:999px;
+      font-size:11px;
+      color:#cbd5e1;
+      background: rgba(255,255,255,0.03);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- LEFT: HERO -->
+    <section class="hero">
+      <span class="badge">🚀 Deployed via Ansible Role</span>
+      <h1>Welcome, DevOps Engineer 👋</h1>
+      <p class="subtitle">
+        This Nginx website was provisioned automatically using Infrastructure as Code.
+        You’re looking at a clean, production-ready baseline for CI/CD, containers, and observability.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn primary" href="/about.html">About this Lab</a>
+        <a class="btn" href="https://docs.ansible.com/" target="_blank" rel="noreferrer">Ansible Docs</a>
+        <a class="btn" href="https://nginx.org/en/docs/" target="_blank" rel="noreferrer">Nginx Docs</a>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>⚙️ Automation First</h3>
+          <p>Everything here is reproducible: install, config, deploy, and service management.</p>
+        </div>
+
+        <div class="card">
+          <h3>📦 Immutable Deploy</h3>
+          <p>Static content is versioned and deployed by Ansible, not by hand.</p>
+        </div>
+
+        <div class="card">
+          <h3>🧩 CI/CD Ready</h3>
+          <p>Plug this into Jenkins/GitHub Actions and you’ll have a full delivery pipeline.</p>
+        </div>
+
+        <div class="card">
+          <h3>📈 Observable</h3>
+          <p>Add Prometheus + Grafana to monitor latency, CPU, memory, and uptime.</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="pill">Role: nginx_website</div>
+        <div class="pill">Server: Ubuntu + Nginx</div>
+        <div class="pill">IaC: Ansible</div>
+      </div>
+    </section>
+
+    <!-- RIGHT: TERMINAL / STATUS -->
+    <aside class="side">
+      <div class="terminal">
+        <div class="dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+
+        <div><span class="prompt">devops@lab</span>:<span class="cmd">~$ ansible-playbook site.yml</span></div>
+        <div class="ok">✔ Nginx installed</div>
+        <div class="ok">✔ Site config deployed</div>
+        <div class="ok">✔ HTML content copied</div>
+        <div class="ok">✔ Service enabled + reloaded</div>
+        <div class="warn">⚠ Remember: test before publish</div>
+        <br />
+        <div><span class="prompt">devops@lab</span>:<span class="cmd">~$ curl -I localhost</span></div>
+        <div class="ok">HTTP/1.1 200 OK</div>
+      </div>
+
+      <div class="card">
+        <h3>✅ Next Steps</h3>
+        <p>
+          1. Add Molecule tests <br/>
+          2. Publish to Galaxy <br/>
+          3. Tag release v1.0.0 <br/>
+          4. Share role with your team
+        </p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

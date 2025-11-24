@@ -1,0 +1,14 @@
+---
+nginx_site_name: mysite
+nginx_listen_port: 80
+nginx_root: /var/www/{{ nginx_site_name }}
+nginx_index_file: index.html
+nginx_server_name: "_"
+nginx_web_user: www-data
+nginx_web_group: www-data
+
+website_files:
+  - src: index.html
+    dest: index.html
+  - src: about.html
+    dest: about.html

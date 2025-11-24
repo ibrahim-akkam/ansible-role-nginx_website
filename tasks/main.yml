@@ -1,0 +1,65 @@
+- name: Start install Ngiinx 
+  ansible.builtin.debug:
+    msg: "Start install Ngiinx"
+
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: yes
+  register: apt_result
+    
+- name: Show success message
+  ansible.builtin.debug:
+    msg: "Nginx installed successfully!"
+  when: apt_result.changed
+
+
+- name: Start Ngiinx 
+  ansible.builtin.debug:
+    msg: "Start install Ngiinx"
+
+- name: Ensure nginx is started and enabled
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+  register: nginx_status_result
+
+- name: Show success Start Ngiinx message 
+  ansible.builtin.debug:
+    msg: "Nginx Started successfully!"
+  when: nginx_status_result.changed
+
+- name: Ensure website root exists
+  ansible.builtin.file:
+    path: "{{ nginx_root }}"
+    state: directory
+    owner: "{{ nginx_web_user }}"
+    group: "{{ nginx_web_group }}"
+    mode: "0755"
+
+
+- name: Deploy website content
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "{{ nginx_root }}/{{ item.dest }}"
+    owner: "{{ nginx_web_user }}"
+    group: "{{ nginx_web_group }}"
+    mode: "0644"
+  loop: "{{ website_files }}"
+
+- name: Deploy Nginx site config
+  ansible.builtin.template:
+    src: site.conf.j2
+    dest: "/etc/nginx/sites-available/{{ nginx_site_name }}.conf"
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Enable site
+  ansible.builtin.file:
+    src: "/etc/nginx/sites-available/{{ nginx_site_name }}.conf"
+    dest: "/etc/nginx/sites-enabled/{{ nginx_site_name }}.conf"
+    state: link
+    force: true
+  notify: Reload nginx
